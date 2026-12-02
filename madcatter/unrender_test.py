@@ -135,10 +135,7 @@ def _in_place(tmp_path: Path, source: str, *args: str) -> str:
 
 
 @pytest.mark.parametrize("source", list(_LOSSY.values()), ids=list(_LOSSY))
-def test_unrender_restores_in_place_files_exactly(
-    source: str,
-    tmp_path: Path,
-) -> None:
+def test_unrender_restores_in_place_files_exactly(source: str, tmp_path: Path) -> None:
     assert _unrender(_in_place(tmp_path, source)) == source
 
 
@@ -177,11 +174,7 @@ def _damaged(text: str) -> dict[str, str]:
     piece = text[start : text.index("\x1b\\", start)]
     return {
         "corrupt base64": text.replace(piece, piece[:-1], 1),
-        "invalid utf-8": text.replace(
-            piece,
-            base64.b64encode(b"\xff\xfe").decode(),
-            1,
-        ),
+        "invalid utf-8": text.replace(piece, base64.b64encode(b"\xff\xfe").decode(), 1),
         "missing piece": text.replace(piece, base64.b64encode(b"x").decode(), 1),
     }
 
@@ -218,9 +211,7 @@ def test_unrender_drops_a_hidden_source_cut_off_mid_code() -> None:
     assert _unrender(cut) == "**x**\n"
 
 
-def test_unrender_keeps_the_boundary_between_concatenated_files(
-    tmp_path: Path,
-) -> None:
+def test_unrender_keeps_the_boundary_between_concatenated_files(tmp_path: Path) -> None:
     first = _in_place(tmp_path, "a")
     second = _in_place(tmp_path, "b\n")
     assert _unrender(first + second) == "a\n\nb\n"

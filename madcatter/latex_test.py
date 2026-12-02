@@ -16,10 +16,7 @@ from pylatexenc.macrospec._argparsers import ParsedMacroArgs
 import pytest
 
 from madcatter import latex
-from madcatter.latex import (
-    _try_convert_fraction,
-    latex2unicode,
-)
+from madcatter.latex import _try_convert_fraction, latex2unicode
 
 
 if TYPE_CHECKING:
