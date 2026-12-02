@@ -409,10 +409,7 @@ def extract_code_blocks(
     return code_blocks
 
 
-def render_code_blocks(
-    code_blocks: list[tuple[str, str]],
-    console: Console,
-) -> None:
+def render_code_blocks(code_blocks: list[tuple[str, str]], console: Console) -> None:
     """Render code blocks.
 
     Args:
@@ -578,9 +575,7 @@ def watch_file(
             current_mtime = _mtime_or_none(path)
             if current_mtime is not None and current_mtime != last_mtime:
                 console.clear()
-                console.print(
-                    f"[dim]Updated at {time.strftime('%H:%M:%S')}[/dim]\n",
-                )
+                console.print(f"[dim]Updated at {time.strftime('%H:%M:%S')}[/dim]\n")
                 # Removed between the stat and the read: report it, retry next tick.
                 if not _render_or_false(render_func, path, console, flags):
                     current_mtime = None
@@ -1107,10 +1102,7 @@ def _parse_args(
         action="store_true",
         help="convert rendered mdcat output back to markdown",
     )
-    parser.add_argument(
-        "--inline-code-lexer",
-        help="pygments lexer for inline code",
-    )
+    parser.add_argument("--inline-code-lexer", help="pygments lexer for inline code")
     parser.add_argument(
         "-y",
         "--hyperlinks",
@@ -1148,11 +1140,7 @@ def _parse_args(
         help="add separator between multiple files",
     )
     mode_group = parser.add_mutually_exclusive_group()
-    mode_group.add_argument(
-        "--toc",
-        action="store_true",
-        help="show table of contents",
-    )
+    mode_group.add_argument("--toc", action="store_true", help="show table of contents")
     mode_group.add_argument(
         "--links",
         action="store_true",
@@ -1179,11 +1167,7 @@ def _parse_args(
         choices=list(STYLE_PROFILES.keys()),
         help="use predefined style profile",
     )
-    parser.add_argument(
-        "--export-html",
-        default="",
-        help="export as HTML to file",
-    )
+    parser.add_argument("--export-html", default="", help="export as HTML to file")
     parser.add_argument(
         "--export-ansi",
         default="",

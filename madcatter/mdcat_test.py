@@ -699,9 +699,7 @@ class TestOwnedParsing:
         assert mdcat.extract_headings(body) == [(1, "before"), (6, "after")]
 
     def test_extract_headings_requires_heading_whitespace(self) -> None:
-        assert mdcat.extract_headings("#no\n#### yes\n####### too deep") == [
-            (4, "yes"),
-        ]
+        assert mdcat.extract_headings("#no\n#### yes\n####### too deep") == [(4, "yes")]
 
     def test_extract_code_blocks_handles_empty_info_and_filters_exactly(
         self,
@@ -719,10 +717,7 @@ class TestOwnedParsing:
                 return [Token("", "plain"), Token(" python ", "py")]
 
         monkeypatch.setattr(mdcat, "MarkdownIt", Parser)
-        assert mdcat.extract_code_blocks("ignored") == [
-            ("", "plain"),
-            ("python", "py"),
-        ]
+        assert mdcat.extract_code_blocks("ignored") == [("", "plain"), ("python", "py")]
         assert mdcat.extract_code_blocks("ignored", "python") == [("python", "py")]
 
     def test_filter_section_stops_at_same_level_and_keeps_subsections(self) -> None:
@@ -1100,10 +1095,7 @@ class TestOwnedMutationBoundaries:
         assert calls[0] == ("init", {"title": "Link Validation", "show_header": True})
         assert calls[1] == ("column", (("URL",), {"style": "cyan"}))
         assert calls[2] == ("column", (("Status",), {"style": "green"}))
-        assert calls[3] == (
-            "row",
-            ("#anchor", "[dim]skipped (not http/s)[/dim]"),
-        )
+        assert calls[3] == ("row", ("#anchor", "[dim]skipped (not http/s)[/dim]"))
 
     def test_render_toc_preserves_tree_parent_rules(
         self,
@@ -1688,10 +1680,7 @@ class TestMadcatterRenderModesB:
         self,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        flags, _ = mdcat._parse_args(
-            argparse.ArgumentParser(),
-            ["--no-frontmatter"],
-        )
+        flags, _ = mdcat._parse_args(argparse.ArgumentParser(), ["--no-frontmatter"])
         stream = StringIO()
         console = Console(
             file=stream,
@@ -1700,13 +1689,7 @@ class TestMadcatterRenderModesB:
             no_color=False,
             width=200,
         )
-        values = iter(
-            [
-                b"---\ntitle: x\n---\na\n\nb\n",
-                b"a\n\nb\nc\n",
-                b"a\n\nb\nc\n",
-            ],
-        )
+        values = iter([b"---\ntitle: x\n---\na\n\nb\n", b"a\n\nb\nc\n", b"a\n\nb\nc\n"])
         rendered: list[str] = []
         seen_paths: list[str] = []
         sleeps: list[float] = []
@@ -1751,10 +1734,7 @@ class TestMadcatterRenderModesB:
         self,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        flags, _ = mdcat._parse_args(
-            argparse.ArgumentParser(),
-            ["--follow-lines", "1"],
-        )
+        flags, _ = mdcat._parse_args(argparse.ArgumentParser(), ["--follow-lines", "1"])
         values = iter([b"a\nb\n", b"x\ny\nz\n"])
         rendered: list[str] = []
         sleeps = 0
@@ -1881,10 +1861,7 @@ class TestMadcatterRenderModesB:
         )
         rendered: list[list[tuple[str, str]]] = []
 
-        def render_code_blocks(
-            blocks: list[tuple[str, str]],
-            actual: Console,
-        ) -> None:
+        def render_code_blocks(blocks: list[tuple[str, str]], actual: Console) -> None:
             del actual
             rendered.append(blocks)
 
@@ -1970,11 +1947,7 @@ class TestOwnedMainAndRenderExact:
         assert "code_theme='default'" in repr(flags)
 
         captured.clear()
-        monkeypatch.setattr(
-            sys,
-            "argv",
-            ["mdcat", "--code-lang", "python", str(path)],
-        )
+        monkeypatch.setattr(sys, "argv", ["mdcat", "--code-lang", "python", str(path)])
         assert mdcat._main() == 0
         assert "code_only=True" in repr(captured[-1])
 

@@ -382,10 +382,7 @@ def _process_macro_node(
 
     # Convert macro normally.
     macro_latex = _reconstruct_macro_latex(node)
-    unicode_text = converter.latex_to_text(
-        macro_latex,
-        latex_context=_walker_context(),
-    )
+    unicode_text = converter.latex_to_text(macro_latex, latex_context=_walker_context())
 
     # Check if followed by ^{...} or _{...}.
     scripted = _try_handle_script_after_macro(unicode_text, nodes, i)
