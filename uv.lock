@@ -2,16 +2,16 @@ version = 1
 revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'linux'",
-    "python_full_version == '3.13.*' and sys_platform == 'linux'",
-    "python_full_version < '3.13' and sys_platform == 'linux'",
-    "python_full_version >= '3.14' and sys_platform == 'darwin'",
-    "python_full_version == '3.13.*' and sys_platform == 'darwin'",
-    "python_full_version < '3.13' and sys_platform == 'darwin'",
+    "python_full_version >= '3.14' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
+    "python_full_version == '3.13.*' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
+    "python_full_version < '3.13' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
+    "python_full_version >= '3.14' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'",
+    "python_full_version == '3.13.*' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'",
+    "python_full_version < '3.13' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'",
 ]
 supported-markers = [
-    "sys_platform == 'linux'",
-    "sys_platform == 'darwin'",
+    "platform_python_implementation == 'CPython' and sys_platform == 'linux'",
+    "platform_python_implementation == 'CPython' and sys_platform == 'darwin'",
 ]
 required-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
@@ -197,8 +197,8 @@ wheels = [
 
 [[package]]
 name = "codedoctor"
-version = "0.1.17.dev21+g298689268"
-source = { git = "https://github.com/rekursiv-ai/codedoctor?branch=main#298689268837a8704d2a5bdfb3b0e79de3ef9774" }
+version = "0.1.17.dev23+gbd0749735"
+source = { git = "https://github.com/rekursiv-ai/codedoctor?branch=main#bd07497351d83b0f6f2a412362aa28921a3cde3e" }
 dependencies = [
     { name = "pyyaml" },
     { name = "rignore" },
@@ -1726,8 +1726,8 @@ wheels = [
 
 [[package]]
 name = "rekursiv-ai-typings"
-version = "0.1.30.dev15+g530bb10bf"
-source = { git = "https://github.com/rekursiv-ai/typings?branch=main#530bb10bff6751a55b8e1d77cd4f1077946578d1" }
+version = "0.1.30.dev17+g099c98eec"
+source = { git = "https://github.com/rekursiv-ai/typings?branch=main#099c98eecd154d96dae42bd49c9687cc8dd4662e" }
 
 [[package]]
 name = "requests"
