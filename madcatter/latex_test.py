@@ -404,7 +404,8 @@ def test_try_handle_script_after_macro_covers_subscript_and_rejections():
 def test_latex2unicode_reuses_default_latex_contexts(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    latex2unicode(r"x_i^2 + \alpha^{ab} + \frac{1}{2}")
+    latex._walker_context.cache_clear()
+    latex._converter.cache_clear()
     builds: list[str] = []
     monkeypatch.setattr(
         latexwalker,
@@ -426,8 +427,12 @@ def test_latex2unicode_reuses_default_latex_contexts(
             builds,
         ),
     )
-    assert latex2unicode(r"x_i^2 + \alpha^{ab} + \frac{1}{2}") == "xᵢ² + αᵃᵇ + ½"
-    assert builds == []
+    expression = r"x_i^2 + \alpha^{ab} + \frac{1}{2}"
+    assert latex2unicode(expression) == "xᵢ² + αᵃᵇ + ½"
+    # The walker's context and the converter's are each built once, then shared.
+    assert sorted(builds) == ["latex2text", "latexwalker"]
+    assert latex2unicode(expression) == "xᵢ² + αᵃᵇ + ½"
+    assert sorted(builds) == ["latex2text", "latexwalker"]
 
 
 def _record_build(
