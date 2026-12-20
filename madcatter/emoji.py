@@ -1579,7 +1579,7 @@ _COMMON: Final = {
     "flag-fj": "🇫🇯",
     "flag-fk": "🇫🇰",
     "flag-fm": "🇫🇲",
-    "flag-fo": "🇫🇴",
+    "flag-fo": "🇫🇴",  # spellchecker:disable-line
     "flag-fr": "🇫🇷",
     "flag-ga": "🇬🇦",
     "flag-gb": "🇬🇧",
@@ -1687,7 +1687,7 @@ _COMMON: Final = {
     "flag-pk": "🇵🇰",
     "flag-pl": "🇵🇱",
     "flag-pm": "🇵🇲",
-    "flag-pn": "🇵🇳",
+    "flag-pn": "🇵🇳",  # spellchecker:disable-line
     "flag-pr": "🇵🇷",
     "flag-ps": "🇵🇸",
     "flag-pt": "🇵🇹",
@@ -1925,7 +1925,7 @@ _COMMON: Final = {
     "flag_fj": "🇫🇯",
     "flag_fk": "🇫🇰",
     "flag_fm": "🇫🇲",
-    "flag_fo": "🇫🇴",
+    "flag_fo": "🇫🇴",  # spellchecker:disable-line
     "flag_fr": "🇫🇷",
     "flag_france": "🇫🇷",
     "flag_french_guiana": "🇬🇫",
@@ -2137,7 +2137,7 @@ _COMMON: Final = {
     "flag_pk": "🇵🇰",
     "flag_pl": "🇵🇱",
     "flag_pm": "🇵🇲",
-    "flag_pn": "🇵🇳",
+    "flag_pn": "🇵🇳",  # spellchecker:disable-line
     "flag_poland": "🇵🇱",
     "flag_portugal": "🇵🇹",
     "flag_pr": "🇵🇷",
@@ -3903,7 +3903,7 @@ _COMMON: Final = {
     "medium_dark_skin_tone": "🏾",
     "medium_light_skin_tone": "🏼",
     "medium_skin_tone": "🏽",
-    "medium_volumne": "🔉",
+    "medium_volumne": "🔉",  # spellchecker:disable-line
     "mega": "📣",
     "megaphone": "📣",
     "melon": "🍈",
@@ -6937,8 +6937,8 @@ _COMMON: Final = {
     "women_wrestling_tone5-2": "👩🏿\u200d\U0001faef\u200d👩🏼",
     "women_wrestling_tone5-3": "👩🏿\u200d\U0001faef\u200d👩🏽",
     "women_wrestling_tone5-4": "👩🏿\u200d\U0001faef\u200d👩🏾",
-    "womens": "🚺",  # codespell:ignore womens.
-    "womens_room": "🚺",
+    "womens": "🚺",  # spellchecker:disable-line
+    "womens_room": "🚺",  # spellchecker:disable-line
     "wood": "🪵",
     "woozy": "🥴",
     "woozy_face": "🥴",

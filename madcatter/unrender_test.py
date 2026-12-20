@@ -64,7 +64,7 @@ _RENDERED = "\n".join(
         "\x1b[1m • \x1b[0mb",
         "\x1b[1m   \x1b[0m\x1b[1m • \x1b[0mnested",
         "",
-        "\x1b[36m 1. \x1b[0mone",
+        "\x1b[36m 1. \x1b[0mone",  # spellchecker:disable-line
         "\x1b[36m 2. \x1b[0mtwo",
         "",
         "\x1b[35m▌ \x1b[0m\x1b[35mquote line\x1b[0m\x1b[35m      \x1b[0m",
